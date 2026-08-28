@@ -146,7 +146,7 @@ void read_ply_file(const std::string & filepath, const bool preload_into_memory 
         if (texcoords)  std::cout << "\tRead " << texcoords->count << " total vertex texcoords " << std::endl;
         if (faces)      std::cout << "\tRead " << faces->count     << " total faces (triangles) " << std::endl;
         if (tristrip)   std::cout << "\tRead " << (tristrip->buffer.size_bytes() / tinyply::PropertyTable[tristrip->t].stride) << " total indices (tristrip) " << std::endl;
-        if (faces->list_sizes.size()) std::cout << "\tRead " << faces->list_sizes.size() << " varible-length indices " << std::endl;
+        if (faces && faces->list_sizes.size()) std::cout << "\tRead " << faces->list_sizes.size() << " varible-length indices " << std::endl;
 
         // Example one: converting to your own application types
         {
